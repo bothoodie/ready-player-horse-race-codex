@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Derby</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="race-canvas" aria-label="3D horse race"></canvas>
+
+      <section class="hud hud-top" aria-label="Race status">
+        <div>
+          <p class="eyebrow">Neon Derby</p>
+          <h1>Oasis Invitational</h1>
+        </div>
+        <div class="race-clock">
+          <span id="race-phase">Loading</span>
+          <strong id="race-time">00.0</strong>
+        </div>
+      </section>
+
+      <section class="hud hud-bottom" aria-label="Race controls and standings">
+        <div class="camera-panel">
+          <span class="panel-label">Camera</span>
+          <div class="camera-buttons" id="camera-buttons">
+            <button type="button" class="active" data-camera="auto">Auto</button>
+            <button type="button" data-camera="chase">Chase</button>
+            <button type="button" data-camera="drone">Drone</button>
+            <button type="button" data-camera="rail">Rail</button>
+            <button type="button" data-camera="finish">Finish</button>
+          </div>
+        </div>
+        <ol class="leaderboard" id="leaderboard" aria-label="Leaderboard"></ol>
+        <button type="button" class="restart-button" id="restart-button">New Race</button>
+      </section>
+
+      <div class="loading" id="loading">
+        <span class="loader-ring"></span>
+        <p>Loading race asset</p>
+      </div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
